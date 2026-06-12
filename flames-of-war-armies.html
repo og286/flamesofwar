@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flames of War — Army Reference Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --ew: #4a6741;
+    --ew-light: #d6e8d3;
+    --ew-dark: #2e4228;
+    --mw: #7a5c2e;
+    --mw-light: #f0e2c8;
+    --mw-dark: #4e3a1c;
+    --lw: #6b2b2b;
+    --lw-light: #f0d0d0;
+    --lw-dark: #3e1919;
+    --bg: #1a1a1a;
+    --surface: #242424;
+    --surface2: #2e2e2e;
+    --border: #3a3a3a;
+    --text: #e8e2d6;
+    --text-dim: #9a9080;
+    --accent: #c9a227;
+    --starter-bg: #1e1a12;
+    --starter-border: #c9a227;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    background: #0e0e0e;
+    border-bottom: 3px solid var(--accent);
+    padding: 36px 24px 28px;
+    text-align: center;
+  }
+
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  header p {
+    margin-top: 8px;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ---- PERIOD LEGEND ---- */
+  .legend {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 18px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .legend-dot {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 14px 16px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    justify-content: center;
+  }
+
+  nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+
+  nav a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(201,162,39,0.07);
+  }
+
+  /* ---- MAIN LAYOUT ---- */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 16px 64px;
+  }
+
+  /* ---- NATION CARD ---- */
+  .nation-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+
+  .nation-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: #0e0e0e;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nation-flag {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+
+  .nation-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .nation-header .nation-side {
+    margin-left: auto;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    font-weight: 600;
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  /* ---- PERIODS GRID ---- */
+  .periods-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .period-col {
+    background: var(--surface);
+    padding: 16px 18px;
+  }
+
+  .period-col.early { border-top: 3px solid var(--ew); }
+  .period-col.mid   { border-top: 3px solid var(--mw); }
+  .period-col.late  { border-top: 3px solid var(--lw); }
+
+  .period-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 4px;
+  }
+
+  .period-col.early .period-label { color: #7ab86f; }
+  .period-col.mid   .period-label { color: #c9a460; }
+  .period-col.late  .period-label { color: #d47070; }
+
+  .period-years {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .unit-section {
+    margin-bottom: 12px;
+  }
+
+  .unit-section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3px;
+  }
+
+  .unit-list {
+    list-style: none;
+  }
+
+  .unit-list li {
+    font-size: 0.83rem;
+    padding: 2px 0;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .unit-list li::before {
+    content: '·';
+    margin-right: 6px;
+    color: var(--text-dim);
+  }
+
+  /* ---- STARTER BOX PILLS ---- */
+  .starter-boxes {
+    margin-top: 12px;
+  }
+
+  .starter-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .starter-pill {
+    display: inline-block;
+    background: var(--starter-bg);
+    border: 1px solid var(--starter-border);
+    border-radius: 3px;
+    padding: 3px 9px;
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin: 2px 3px 2px 0;
+    line-height: 1.4;
+  }
+
+  .starter-pill.two-player {
+    border-color: #6a6a6a;
+    color: #b0a890;
+    background: #1a1a1a;
+  }
+
+  /* ---- NA badge ---- */
+  .na-badge {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  /* ---- SECTION DIVIDER ---- */
+  .section-divider {
+    margin: 48px 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-divider h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ---- FOOTNOTE ---- */
+  .footnote {
+    margin-top: 48px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .footnote strong {
+    color: var(--text);
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 600px) {
+    .periods-grid { grid-template-columns: 1fr; }
+    .nation-header h2 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Flames of War</h1>
+  <p>Army &amp; Starter Box Reference Guide &mdash; All Nations, All Periods</p>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#4a6741;"></div> Early War 1939–41</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#7a5c2e;"></div> Mid War 1942–43</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#6b2b2b;"></div> Late War 1944–45</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#c9a227;border:1px solid #c9a227;"></div> Starter / Army Deal Box</div>
+</div>
+
+<nav>
+  <a href="#germany">Germany</a>
+  <a href="#usa">USA</a>
+  <a href="#britain">Britain</a>
+  <a href="#soviet">Soviet Union</a>
+  <a href="#italy">Italy</a>
+  <a href="#japan">Japan</a>
+  <a href="#france">France</a>
+  <a href="#finland">Finland</a>
+  <a href="#hungary">Hungary</a>
+  <a href="#romania">Romania</a>
+  <a href="#australia">Australia</a>
+  <a href="#usmc">US Marines</a>
+</nav>
+
+<main>
+
+<!-- ===================== GERMANY ===================== -->
+<div class="nation-card" id="germany">
+  <div class="nation-header">
+    <div class="nation-flag">🇩🇪</div>
+    <h2>Germany</h2>
+    <span class="nation-side">Axis</span>
+  </div>
+  <div class="periods-grid">
+
+    <div class="period-col early">
+      <div class="period-label">Early War</div>
+      <div class="period-years">1939 – 1941 &middot; Blitzkrieg, Poland, France, North Africa (early)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Schützenkompanie (Rifle Company)</li>
+          <li>Panzerkompanie (Panzer I, II, 38(t), III, IV)</li>
+          <li>Kradschützenkompanie (Motorcycle Rifle)</li>
+          <li>Aufklärungsschwadron (Reconnaissance)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>Stug III (early), Panzerjäger I</li>
+          <li>8.8cm FlaK 18, 10.5cm Field Artillery</li>
+          <li>Sdkfz 221/222/231 Armoured Cars</li>
+          <li>Stuka close air support</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill two-player">Maginot Line — German vs French (FWBX17)</span>
+        <span class="starter-pill two-player">Dunkirk — British vs German (FWBX18)</span>
+        <span class="starter-pill two-player">Blitzkrieg Starter Set (FWBX19)</span>
+      </div>
+    </div>
+
+    <div class="period-col mid">
+      <div class="period-label">Mid War</div>
+      <div class="period-years">1942 – 1943 &middot; North Africa, Eastern Front (Kursk/Stalingrad)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Panzergrenadier Kompanie</li>
+          <li>Panzerkompanie (Panzer III, IV H/J, Tiger I)</li>
+          <li>Gepanzerte Panzergrenadier Kompanie (half-track)</li>
+          <li>Afrika Korps Rifle Company</li>
+          <li>Fallschirmjäger Kompanie</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>StuG III G, Marder II/III, Wespe, Hummel</li>
+          <li>Pak 38 (50mm) and Pak 40 (75mm) AT guns</li>
+          <li>8.8cm FlaK 36/37, Nebelwerfer</li>
+          <li>Bf 109 / Fw 190 air support</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">German Starter Force: Afrika Korps Panzerkompanie (GEAB11)</span>
+        <span class="starter-pill">German Starter Force: Eastern Front Panzerkompanie (GEAB12)</span>
+        <span class="starter-pill two-player">Desert Starter Set — Kasserine (US vs Germany, mid-war)</span>
+      </div>
+    </div>
+
+    <div class="period-col late">
+      <div class="period-label">Late War</div>
+      <div class="period-years">1944 – 1945 &middot; Normandy, Ardennes, Eastern Front, Italy</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Panzergrenadier Kompanie (Panzerfaust equipped)</li>
+          <li>Panzerkompanie (Panzer IV, Panther, Tiger I/II)</li>
+          <li>Volksgrenadier Kompanie</li>
+          <li>Fallschirmjäger Kompanie</li>
+          <li>Schwere Panzerkompanie (Tiger I/II)</li>
+          <li>Tank Training Company (Panzer III/IV mixed)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>StuG III G / StuH 42, Jagdpanzer IV, Jagdpanther</li>
+          <li>Wirbelwind/Ostwind AA, Nebelwerfer, 15cm Artillery</li>
+          <li>Sdkfz 251 half-tracks, Sdkfz 250 recon</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">German Starter Force: Panzergrenadier (GEAB22)</span>
+        <span class="starter-pill">German Starter Force: Panzerkompanie (GEAB23)</span>
+        <span class="starter-pill">German Starter Force: Tank Training Company (GEAB25)</span>
+        <span class="starter-pill">Panzer Lehr Division Army Deal — Ltd Ed (GEAB26)</span>
+        <span class="starter-pill">21st Panzerdivision Army Deal — Ltd Ed (GEAB27)</span>
+        <span class="starter-pill">26th Volksgrenadierdivision Army Deal — Ltd Ed (GEAB28)</span>
+        <span class="starter-pill two-player">Fortress Europe Complete Starter Set (FWBX16 — US &amp; German)</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== USA ===================== -->
+<div class="nation-card" id="usa">
+  <div class="nation-header">
+    <div class="nation-flag">🇺🇸</div>
+    <h2>United States Army</h2>
+    <span class="nation-side">Allied</span>
+  </div>
+  <div class="periods-grid">
+
+    <div class="period-col early">
+      <div class="period-label">Early War</div>
+      <div class="period-years">1939 – 1941</div>
+      <p class="na-badge">No dedicated V4 US Army early-war release. US enters the war late 1941.</p>
+    </div>
+
+    <div class="period-col mid">
+      <div class="period-label">Mid War</div>
+      <div class="period-years">1942 – 1943 &middot; North Africa (Tunisia), Pacific (Army lists)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Rifle Company (Fighting First)</li>
+          <li>Armored Rifle Company (half-track mounted)</li>
+          <li>M4 Sherman Tank Company</li>
+          <li>M3 Stuart Tank Company</li>
+          <li>M3 Lee/Grant Tank Company</li>
+          <li>US Army Rifle Company (Pacific)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>M10 Tank Destroyer, M7 Priest SPG</li>
+          <li>57mm AT gun, 105mm Howitzer</li>
+          <li>M8 Greyhound armoured car, M3 half-track</li>
+          <li>P-40 / P-38 air support</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">American Fighting First Army Deal (USAB12)</span>
+        <span class="starter-pill two-player">Desert Starter Set — Kasserine (US vs Germany)</span>
+      </div>
+    </div>
+
+    <div class="period-col late">
+      <div class="period-label">Late War</div>
+      <div class="period-years">1944 – 1945 &middot; Normandy, Ardennes, Germany</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Rifle Company</li>
+          <li>Armored Rifle Company (M3 half-track)</li>
+          <li>M4 Sherman Tank Company (various marks)</li>
+          <li>M18 Hellcat Tank Destroyer Company</li>
+          <li>M10 / M36 Tank Destroyer Company</li>
+          <li>Airborne Rifle Company (82nd / 101st)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>M4A3E8 Easy Eight, M4A3(76) Sherman</li>
+          <li>M7 Priest, M12 GMC, 155mm Field Artillery</li>
+          <li>M24 Chaffee, M20 Scout Car</li>
+          <li>P-47 Thunderbolt air support</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">American Starter Force: M4 Sherman Tank Company (USAB09)</span>
+        <span class="starter-pill">American Starter Force: Rifle Company (USAB10)</span>
+        <span class="starter-pill">2nd Armored Division Army Deal — Ltd Ed (USAB13)</span>
+        <span class="starter-pill">82nd Airborne Division Army Deal — Ltd Ed (USAB14)</span>
+        <span class="starter-pill">101st Airborne Division (Winter) Army Deal — Ltd Ed</span>
+        <span class="starter-pill two-player">Fortress Europe Complete Starter Set (FWBX16)</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== BRITAIN ===================== -->
+<div class="nation-card" id="britain">
+  <div class="nation-header">
+    <div class="nation-flag">🇬🇧</div>
+    <h2>Britain &amp; Commonwealth</h2>
+    <span class="nation-side">Allied</span>
+  </div>
+  <div class="periods-grid">
+
+    <div class="period-col early">
+      <div class="period-label">Early War</div>
+      <div class="period-years">1939 – 1941 &middot; France (BEF), North Africa (early), Pacific (Malaya/Burma)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>BEF Rifle Company (France 1940)</li>
+          <li>Cruiser Tank Squadron (A13, A15 Crusader)</li>
+          <li>Infantry Tank Squadron (Matilda II)</li>
+          <li>Vickers Light Tank Troop</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>2-pdr AT gun, 25-pdr Field Artillery</li>
+          <li>Bren Universal Carriers</li>
+          <li>Hurricane air support</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill two-player">Dunkirk — British vs German (FWBX18)</span>
+      </div>
+    </div>
+
+    <div class="period-col mid">
+      <div class="period-label">Mid War</div>
+      <div class="period-years">1942 – 1943 &middot; North Africa, Sicily, Pacific (India/Burma)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Rifle Company (Desert Rats)</li>
+          <li>Armoured Squadron (Crusader, Grant, Sherman)</li>
+          <li>Infantry Tank Squadron (Valentine, Churchill)</li>
+          <li>Indian Rifle Company (Black Cat Division)</li>
+          <li>British Far East Rifle Company</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>17/25-pdr, 6-pdr AT gun, 25-pdr Field Artillery</li>
+          <li>M3 Stuart Honey, Crusader AA</li>
+          <li>Universal Carriers, Dingo scout cars</li>
+          <li>Hurricane / Spitfire air support</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">British Starter Force: Desert Rats Squadron (BRAB13)</span>
+        <span class="starter-pill">British Far East Rifle Company Army Deal — Ltd Ed (BRAB18)</span>
+      </div>
+    </div>
+
+    <div class="period-col late">
+      <div class="period-label">Late War</div>
+      <div class="period-years">1944 – 1945 &middot; Normandy, Netherlands, Germany, Italy</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Rifle Company</li>
+          <li>Armoured Squadron (Sherman Firefly, Cromwell, Comet)</li>
+          <li>Churchill Infantry Tank Squadron</li>
+          <li>Paratroop Rifle Company (6th Airborne)</li>
+          <li>Canadian Armoured Squadron</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>17-pdr AT gun, M10 Achilles, Archer SP</li>
+          <li>25-pdr, 5.5-inch Medium Artillery, M7 Priest</li>
+          <li>Universal Carriers, Stuart recce</li>
+          <li>Typhoon rocket air support</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">British Starter Force: Comet Armoured Squadron (BRAB14)</span>
+        <span class="starter-pill">British Rifle Company (BRAB19)</span>
+        <span class="starter-pill">7th Armoured Division Army Deal — Ltd Ed (BRAB16)</span>
+        <span class="starter-pill">6th Airborne Army Deal — Ltd Ed (BRAB17)</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== SOVIET ===================== -->
+<div class="nation-card" id="soviet">
+  <div class="nation-header">
+    <div class="nation-flag">🇷🇺</div>
+    <h2>Soviet Union</h2>
+    <span class="nation-side">Allied</span>
+  </div>
+  <div class="periods-grid">
+
+    <div class="period-col early">
+      <div class="period-label">Early War</div>
+      <div class="period-years">1939 – 1941 &middot; Finnish Winter War, Khalkhin Gol, Barbarossa</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Strelkovy Batalon (Rifle Battalion)</li>
+          <li>Tank Battalion (T-26, BT-5/7, T-28)</li>
+          <li>Heavy Tank Company (KV-1, KV-2)</li>
+          <li>Motostrelkovy Company (motorised)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>45mm AT gun, 76mm Regimental Gun</li>
+          <li>122mm Howitzer, Katyusha BM-13</li>
+          <li>BA-10 Armoured Car</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <p class="na-badge">No dedicated V4 Soviet early-war starter box currently available.</p>
+      </div>
+    </div>
+
+    <div class="period-col mid">
+      <div class="period-label">Mid War</div>
+      <div class="period-years">1942 – 1943 &middot; Stalingrad, Kursk, Eastern Front</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Strelkovy Batalon</li>
+          <li>Gvardeyskiy Strelkovy Batalon (Guards Rifle)</li>
+          <li>T-34 Tank Battalion (T-34/76)</li>
+          <li>Tank Corps (T-34, T-70)</li>
+          <li>KV-1S / KV-1 Heavy Tank Company</li>
+          <li>SU-76M / SU-122 SPG Battery</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>45mm AT, ZIS-3 76mm gun, 120mm Mortars</li>
+          <li>Katyusha BM-13, 122mm Howitzer</li>
+          <li>BA-64 armoured cars, T-70 light tanks</li>
+          <li>IL-2 Shturmovik air support</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">Soviet Starter Force: T-34 Tank Battalion (SUAB09)</span>
+        <span class="starter-pill">Soviet Starter Force: Strelkovy Batalon (SUAB10)</span>
+      </div>
+    </div>
+
+    <div class="period-col late">
+      <div class="period-label">Late War</div>
+      <div class="period-years">1944 – 1945 &middot; Operation Bagration, Berlin, Eastern Front</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Strelkovy Batalon / Gvardeyskiy Strelkovy</li>
+          <li>T-34/85 Tank Battalion</li>
+          <li>IS-2 Heavy Tank Company</li>
+          <li>ISU-122 / ISU-152 SPG Regiment</li>
+          <li>SU-100 Tank Destroyer Battery</li>
+          <li>Motostrelkovy Company (lend-lease trucks)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>ZIS-2 57mm AT gun, 100mm AT gun</li>
+          <li>Katyusha BM-13 / BM-31, 152mm Howitzer</li>
+          <li>T-70 recon, BA-64 cars, M4 Sherman (lend-lease)</li>
+          <li>IL-2 / Yak-9 air support</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">Soviet Starter Force: Heavy Assault Group (SUAB13) — IS-2 / ISU</span>
+        <span class="starter-pill">Soviet Starter Force: T-34/85 Tank Battalion (SUAB14)</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== ITALY ===================== -->
+<div class="nation-card" id="italy">
+  <div class="nation-header">
+    <div class="nation-flag">🇮🇹</div>
+    <h2>Italy</h2>
+    <span class="nation-side">Axis (Mid War) / Allied (Late War)</span>
+  </div>
+  <div class="periods-grid">
+
+    <div class="period-col early">
+      <div class="period-label">Early War</div>
+      <div class="period-years">1940 – 1941 &middot; North Africa, East Africa</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Fucilieri Company (Rifle)</li>
+          <li>Bersaglieri Company (elite motorised)</li>
+          <li>M13/40 Tank Company</li>
+          <li>L6/40 Light Tank Company</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>47mm AT gun, 75mm Field Artillery</li>
+          <li>AB41 Armoured Car, Lancia truck-mounted AA</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <p class="na-badge">No dedicated V4 Italian early-war starter box currently available.</p>
+      </div>
+    </div>
+
+    <div class="period-col mid">
+      <div class="period-label">Mid War</div>
+      <div class="period-years">1942 – 1943 &middot; North Africa (Tunisia), Sicily</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Fucilieri Company</li>
+          <li>Bersaglieri Company</li>
+          <li>Paracadutisti Company (airborne)</li>
+          <li>M14/41 Tank Company</li>
+          <li>Semovente 75/18 SPG Battery</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>47mm and 75/46mm AT guns</li>
+          <li>Semovente 90/53 (heavy AT), AB41 armoured car</li>
+          <li>105mm Howitzer, Breda 20mm AA</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">Italian Starter Force: Fucilieri Company (ITAB05)</span>
+        <span class="starter-pill">Italian Starter Force: Bersaglieri Company (ITAB06)</span>
+      </div>
+    </div>
+
+    <div class="period-col late">
+      <div class="period-label">Late War</div>
+      <div class="period-years">1944 – 1945 &middot; Liberation of Italy (Co-Belligerent &amp; RSI)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Co-Belligerent Italian Rifle Company (Allied side)</li>
+          <li>RSI Bersaglieri Company (Axis side)</li>
+          <li>Semovente 75/34 SPG Battery</li>
+          <li>French Armoured (M4 Sherman — Liberation of Italy book)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>Semovente 105/25, 75mm AT gun</li>
+          <li>Lend-lease M4 Sherman, M5 Stuart</li>
+          <li>Allied air support (late war)</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <p class="na-badge">No dedicated V4 Italian late-war starter box currently available.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== JAPAN ===================== -->
+<div class="nation-card" id="japan">
+  <div class="nation-header">
+    <div class="nation-flag">🇯🇵</div>
+    <h2>Japan</h2>
+    <span class="nation-side">Axis</span>
+  </div>
+  <div class="periods-grid">
+
+    <div class="period-col early">
+      <div class="period-label">Early War</div>
+      <div class="period-years">1939 – 1941 &middot; China, Khalkhin Gol vs Soviets (Rising Sun)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Hohei Chutai (Infantry Company)</li>
+          <li>Kihei Chutai (Cavalry Company)</li>
+          <li>Type 89 Chi-Ro Tank Company</li>
+          <li>Type 94 TK Tankette Company</li>
+          <li>Type 95 Ha-Go Tank Company</li>
+          <li>Type 97 Chi-Ha Tank Company</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>Type 97 Te-Ke tankettes, 37mm AT gun</li>
+          <li>70mm Battalion Gun, 75mm Field Gun</li>
+          <li>Nakajima Type 97 fighter (interception only)</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <p class="na-badge">No dedicated V4 Japanese early-war starter box currently available.</p>
+      </div>
+    </div>
+
+    <div class="period-col mid">
+      <div class="period-label">Mid War / Pacific War</div>
+      <div class="period-years">1942 – 1943 &middot; Pacific Islands, Guadalcanal, Burma (The Pacific book)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Hohei Chutai — Army Infantry Company</li>
+          <li>SNLF Naval Infantry Company</li>
+          <li>Type 97 Chi-Ha Tank Company</li>
+          <li>Type 95 Ha-Go Tank Company</li>
+          <li>Type 89 Chi-Ro Tank Company</li>
+          <li>Type 2 Ka-Mi Naval Tank Company (amphibious)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>Te-Ke tankettes, Type 94 TK tankettes</li>
+          <li>Engineer Platoon (flamethrowers, pioneer)</li>
+          <li>70mm Gun Battalion, 75mm Gun Battery, 105mm Guns</li>
+          <li>81mm Mortars, 37mm / 47mm Rapid Fire guns</li>
+          <li>75mm AA Gun (dual purpose), 20mm AA</li>
+          <li>Mitsubishi Zero (limited air / bombs)</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">Japanese Army Deal — Ltd Ed (FW258JU)</span>
+      </div>
+    </div>
+
+    <div class="period-col late">
+      <div class="period-label">Late / Pacific War</div>
+      <div class="period-years">1944 – 1945 &middot; Island-hopping defence, Iwo Jima, Okinawa</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Additional/Changed Units</div>
+        <ul class="unit-list">
+          <li>Yosai Hohei Chutai (Fortified Infantry Company)</li>
+          <li>Type 1 Ho-Ni SPG (limited service)</li>
+          <li>All mid-war infantry/artillery units continue</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">What-If / Experimental</div>
+        <ul class="unit-list">
+          <li>Type 4 Chi-To (prototype, AT 12 vs Sherman)</li>
+          <li>Tiger I (lend from Germany — friendly games only)</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <p class="na-badge">Pacific War uses the same army deal as mid-war above.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== FRANCE ===================== -->
+<div class="nation-card" id="france">
+  <div class="nation-header">
+    <div class="nation-flag">🇫🇷</div>
+    <h2>France</h2>
+    <span class="nation-side">Allied (EW) / Allied (LW — Free French)</span>
+  </div>
+  <div class="periods-grid">
+
+    <div class="period-col early">
+      <div class="period-label">Early War</div>
+      <div class="period-years">1939 – 1940 &middot; France, Blitzkrieg (Blitzkrieg: Invasion of France 1940)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Infanterie Company</li>
+          <li>Char B1 bis Tank Company</li>
+          <li>S35 Somua Tank Company</li>
+          <li>H39 Hotchkiss Tank Company</li>
+          <li>FCM 36 Infantry Tank Company</li>
+          <li>Fusiliers Motorisés (motorised rifle)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>25mm and 47mm AT guns</li>
+          <li>75mm field gun, 105mm Howitzer</li>
+          <li>Panhard 178 armoured car</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill two-player">Maginot Line — German vs French (FWBX17)</span>
+        <span class="starter-pill">French Starter Force (new 2026 Blitzkrieg release)</span>
+      </div>
+    </div>
+
+    <div class="period-col mid">
+      <div class="period-label">Mid War</div>
+      <div class="period-years">No V4 mid-war French lists (France occupied 1940–44).</div>
+      <p class="na-badge">France has no active mid-war force in V4. Free French served under British command and are represented within British lists.</p>
+    </div>
+
+    <div class="period-col late">
+      <div class="period-label">Late War</div>
+      <div class="period-years">1944 – 1945 &middot; Liberation of France and Italy (Free French)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Free French Rifle Company</li>
+          <li>M4 Sherman Armoured Squadron (French)</li>
+          <li>M5 Stuart Armoured Squadron</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>M10 Tank Destroyer, M7 Priest</li>
+          <li>US-pattern artillery support</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <p class="na-badge">No dedicated V4 Free French late-war starter box currently available.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== FINLAND ===================== -->
+<div class="nation-card" id="finland">
+  <div class="nation-header">
+    <div class="nation-flag">🇫🇮</div>
+    <h2>Finland</h2>
+    <span class="nation-side">Axis-aligned (Co-belligerent)</span>
+  </div>
+  <div class="periods-grid">
+
+    <div class="period-col early">
+      <div class="period-label">Early War</div>
+      <div class="period-years">1939 – 1940 &middot; Winter War vs Soviet Union (Rising Sun book)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Jääkäri Platoon (Light Infantry / Ski Troops)</li>
+          <li>Fortified Infantry Company</li>
+          <li>T-26 Tank Company (captured Soviet)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>37mm AT gun, 75mm Field Gun</li>
+          <li>120mm Mortar</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <p class="na-badge">No dedicated V4 Finnish early-war starter box.</p>
+      </div>
+    </div>
+
+    <div class="period-col mid">
+      <div class="period-label">Mid War</div>
+      <div class="period-years">1942 – 1943 &middot; Continuation War on the Eastern Front</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Jääkäri Company (elite light infantry)</li>
+          <li>Jalkaväki Company (regular rifle)</li>
+          <li>T-34 Tank Company (captured)</li>
+          <li>T-26 / BT-5/7 Tank Company</li>
+          <li>StuG III Company (German supplied)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>75mm and 76mm AT guns (captured Soviet)</li>
+          <li>105mm and 122mm Howitzers</li>
+          <li>Lahti L-39 AT Rifle teams</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">Finnish Starter Force: Jääkäri Company (FIAB02)</span>
+      </div>
+    </div>
+
+    <div class="period-col late">
+      <div class="period-label">Late War</div>
+      <div class="period-years">1944 – 1945 &middot; Continuation War, Armistice 1944</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Jääkäri Company</li>
+          <li>Jalkaväki Company</li>
+          <li>StuG III / StuG IV Company</li>
+          <li>T-34 Company (captured)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>Pak 40 75mm AT gun, 88mm FlaK</li>
+          <li>120mm Mortar, 150mm Howitzer</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <p class="na-badge">No dedicated V4 Finnish late-war starter box currently available.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== HUNGARY ===================== -->
+<div class="nation-card" id="hungary">
+  <div class="nation-header">
+    <div class="nation-flag">🇭🇺</div>
+    <h2>Hungary</h2>
+    <span class="nation-side">Axis</span>
+  </div>
+  <div class="periods-grid">
+
+    <div class="period-col early">
+      <div class="period-label">Early War</div>
+      <div class="period-years">Limited V4 coverage for early-war Hungary.</div>
+      <p class="na-badge">Hungary's main V4 coverage begins mid-war on the Eastern Front.</p>
+    </div>
+
+    <div class="period-col mid">
+      <div class="period-label">Mid War</div>
+      <div class="period-years">1942 – 1943 &middot; Eastern Front (Eastern Front: Mid War Forces)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Gyalogos Company (Infantry)</li>
+          <li>Páncélos Század (Toldi I/II Tank Company)</li>
+          <li>Turán Tank Company (Turán I/II)</li>
+          <li>Lovas Század (Cavalry Company)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>40M Nimród AA/AT SPG</li>
+          <li>105mm Howitzer, 75mm AT gun</li>
+          <li>Csaba armoured car</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">Hungarian Starter Force: Gyalogos Company (HUAB02)</span>
+      </div>
+    </div>
+
+    <div class="period-col late">
+      <div class="period-label">Late War</div>
+      <div class="period-years">1944 – 1945 &middot; Bagration, Defence of Hungary</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Gyalogos Company</li>
+          <li>Turán Tank Company</li>
+          <li>Zrínyi II SPG Company</li>
+          <li>Páncélgránátos Company (Panzergrenadier equivalent)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>Pak 40 75mm AT, 88mm FlaK</li>
+          <li>Sturmpanzer IV / StuG III (German supplied)</li>
+          <li>105mm Howitzer</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <p class="na-badge">No dedicated V4 Hungarian late-war starter box currently available.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== ROMANIA ===================== -->
+<div class="nation-card" id="romania">
+  <div class="nation-header">
+    <div class="nation-flag">🇷🇴</div>
+    <h2>Romania</h2>
+    <span class="nation-side">Axis (Mid War) / Allied (Late War)</span>
+  </div>
+  <div class="periods-grid">
+
+    <div class="period-col early">
+      <div class="period-label">Early War</div>
+      <div class="period-years">Limited V4 early-war coverage.</div>
+      <p class="na-badge">Romania's V4 coverage begins mid-war on the Eastern Front.</p>
+    </div>
+
+    <div class="period-col mid">
+      <div class="period-label">Mid War</div>
+      <div class="period-years">1942 – 1943 &middot; Eastern Front (Eastern Front: Mid War Forces)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Infanterie Company</li>
+          <li>Vânători de Munte Company (mountain troops)</li>
+          <li>R-2 Tank Company (Czechoslovak LT vz.35)</li>
+          <li>T-3 Tank Company (German Panzer III supplied)</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>47mm AT gun, 75mm Field Gun</li>
+          <li>TACAM R-2 SPG (captured Soviet guns)</li>
+          <li>105mm Howitzer</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">Romanian Starter Force: Infanterie Company (ROAB02)</span>
+      </div>
+    </div>
+
+    <div class="period-col late">
+      <div class="period-label">Late War</div>
+      <div class="period-years">1944 – 1945 &middot; Switched to Allied side Aug 1944, Bagration</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Infanterie Company (now Allied)</li>
+          <li>Vânători de Munte Company</li>
+          <li>T-34 Tank Company (Soviet supplied)</li>
+          <li>TACAM T-60 SPG Company</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>76mm AT gun (Soviet), 122mm Howitzer</li>
+          <li>ZIS-3 field gun</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <p class="na-badge">No dedicated V4 Romanian late-war starter box currently available.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== AUSTRALIA ===================== -->
+<div class="nation-card" id="australia">
+  <div class="nation-header">
+    <div class="nation-flag">🇦🇺</div>
+    <h2>Australia</h2>
+    <span class="nation-side">Allied (Pacific)</span>
+  </div>
+  <div class="periods-grid">
+
+    <div class="period-col early">
+      <div class="period-label">Early War</div>
+      <div class="period-years">No dedicated V4 Australian early-war release.</div>
+      <p class="na-badge">Australian forces served in North Africa early-war but are not yet covered by a dedicated V4 book.</p>
+    </div>
+
+    <div class="period-col mid">
+      <div class="period-label">Mid War / Pacific War</div>
+      <div class="period-years">1942 – 1943 &middot; New Guinea, Pacific (The Pacific book)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Australian Rifle Company</li>
+          <li>Militia Rifle Company</li>
+          <li>Commando Independent Company (elite)</li>
+          <li>Grant Armoured Squadron</li>
+          <li>Stuart (Honey) Armoured Squadron</li>
+          <li>AC1 Sentinel Armoured Squadron</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>25-pdr Field Gun, 6-pdr AT gun</li>
+          <li>Carriers, Scout Platoon</li>
+          <li>Vickers HMG platoon</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">Australian Army Deal — Ltd Ed (AUAB01)</span>
+      </div>
+    </div>
+
+    <div class="period-col late">
+      <div class="period-label">Late War</div>
+      <div class="period-years">No dedicated V4 Australian late-war release yet.</div>
+      <p class="na-badge">Australian forces continued fighting in the Pacific 1944–45 but no dedicated V4 late-war list is currently available.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== US MARINES ===================== -->
+<div class="nation-card" id="usmc">
+  <div class="nation-header">
+    <div class="nation-flag">🇺🇸</div>
+    <h2>US Marine Corps</h2>
+    <span class="nation-side">Allied (Pacific)</span>
+  </div>
+  <div class="periods-grid">
+
+    <div class="period-col early">
+      <div class="period-label">Early War</div>
+      <div class="period-years">No dedicated V4 USMC early-war release.</div>
+      <p class="na-badge">Marines entered Pacific combat at Guadalcanal in Aug 1942 — covered in mid-war.</p>
+    </div>
+
+    <div class="period-col mid">
+      <div class="period-label">Mid War / Pacific War</div>
+      <div class="period-years">1942 – 1943 &middot; Guadalcanal, Pacific Islands (The Pacific book)</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Formations</div>
+        <ul class="unit-list">
+          <li>Marine Rifle Company</li>
+          <li>M3 Stuart Tank Company</li>
+          <li>M4 Sherman Tank Company</li>
+          <li>75mm SPM Self-Propelled Gun Battery</li>
+        </ul>
+      </div>
+      <div class="unit-section">
+        <div class="unit-section-label">Key Support</div>
+        <ul class="unit-list">
+          <li>60mm / 81mm Mortar platoon</li>
+          <li>37mm AT gun, Browning HMG, BAR teams</li>
+          <li>LVT(4) amphibious transports</li>
+          <li>War Dogs (ambush special rule)</li>
+          <li>P-40 / F4U Corsair air support</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <span class="starter-pill">USMC Army Deal — Ltd Ed (USAB15)</span>
+      </div>
+    </div>
+
+    <div class="period-col late">
+      <div class="period-label">Late War</div>
+      <div class="period-years">1944 – 1945 &middot; Iwo Jima, Okinawa</div>
+      <div class="unit-section">
+        <div class="unit-section-label">Additional Units</div>
+        <ul class="unit-list">
+          <li>M4A3(75)W Sherman (upgraded)</li>
+          <li>M26 Pershing (Okinawa)</li>
+          <li>LVT(A)4 Armoured Amtrac</li>
+          <li>BAR Automatic Rifle teams (upgraded)</li>
+        </ul>
+      </div>
+      <div class="starter-boxes">
+        <div class="starter-label">Starter Boxes</div>
+        <p class="na-badge">Uses same USMC Army Deal — same core models continue into late Pacific War.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== TWO-PLAYER SETS SUMMARY ===================== -->
+<div class="section-divider">
+  <div class="divider-line"></div>
+  <h3>Two-Player Starter Sets</h3>
+  <div class="divider-line"></div>
+</div>
+
+<div class="nation-card">
+  <div class="nation-header">
+    <div class="nation-flag">🎲</div>
+    <h2>Two-Player Starter Boxes</h2>
+    <span class="nation-side">Two armies in one box</span>
+  </div>
+  <div style="padding: 20px 20px;">
+    <table style="width:100%; border-collapse: collapse; font-size: 0.85rem;">
+      <thead>
+        <tr style="border-bottom: 2px solid #c9a227;">
+          <th style="text-align:left; padding: 6px 10px; color: #c9a227; font-family: 'Bebas Neue', sans-serif; letter-spacing:0.08em; font-size:0.95rem;">Box</th>
+          <th style="text-align:left; padding: 6px 10px; color: #c9a227; font-family: 'Bebas Neue', sans-serif; letter-spacing:0.08em; font-size:0.95rem;">Armies</th>
+          <th style="text-align:left; padding: 6px 10px; color: #c9a227; font-family: 'Bebas Neue', sans-serif; letter-spacing:0.08em; font-size:0.95rem;">Period</th>
+          <th style="text-align:left; padding: 6px 10px; color: #c9a227; font-family: 'Bebas Neue', sans-serif; letter-spacing:0.08em; font-size:0.95rem;">Theatre</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid #3a3a3a;">
+          <td style="padding: 7px 10px;">Fortress Europe (FWBX16)</td>
+          <td style="padding: 7px 10px;">US M18 Hellcat + German Panzergrenadier</td>
+          <td style="padding: 7px 10px; color: #d47070;">Late War</td>
+          <td style="padding: 7px 10px; color: #9a9080;">Normandy 1944</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #3a3a3a;">
+          <td style="padding: 7px 10px;">Maginot Line (FWBX17)</td>
+          <td style="padding: 7px 10px;">German vs French</td>
+          <td style="padding: 7px 10px; color: #7ab86f;">Early War</td>
+          <td style="padding: 7px 10px; color: #9a9080;">France 1940</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #3a3a3a;">
+          <td style="padding: 7px 10px;">Dunkirk (FWBX18)</td>
+          <td style="padding: 7px 10px;">British BEF vs German</td>
+          <td style="padding: 7px 10px; color: #7ab86f;">Early War</td>
+          <td style="padding: 7px 10px; color: #9a9080;">France 1940</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #3a3a3a;">
+          <td style="padding: 7px 10px;">Blitzkrieg (FWBX19)</td>
+          <td style="padding: 7px 10px;">German force (supplement to EW range)</td>
+          <td style="padding: 7px 10px; color: #7ab86f;">Early War</td>
+          <td style="padding: 7px 10px; color: #9a9080;">France/Poland 1940</td>
+        </tr>
+        <tr>
+          <td style="padding: 7px 10px;">Desert Starter Set — Kasserine</td>
+          <td style="padding: 7px 10px;">US vs German (Afrika Korps)</td>
+          <td style="padding: 7px 10px; color: #c9a460;">Mid War</td>
+          <td style="padding: 7px 10px; color: #9a9080;">North Africa 1943</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="footnote">
+  <strong>Notes on this guide:</strong> Unit lists represent the range of formations and key support options available across V4 sourcebooks as of mid-2025. Some limited-edition army deals may no longer be in print. The <em>The Pacific</em> book (2025) covers Japanese, USMC, Australian, British and Indian mid-war forces in a single volume. Blitzkrieg: Invasion of France 1940 (2026) adds French and expanded early-war German/British lists. Romania and Hungary switched sides in 1944 — their late-war lists reflect Allied alignment. Starter box SKU codes are indicative; check the Battlefront webstore (battlefrontgroup.com) for current stock and pricing.
+</div>
+
+</main>
+</body>
+</html>
